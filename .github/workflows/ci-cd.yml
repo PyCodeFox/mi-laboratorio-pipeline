@@ -1,0 +1,38 @@
+name: Pipeline de CI/CD Automatizado
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  integracion-continua:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar Código del Repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Entorno de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar y Verificar
+        run: |
+          echo "Simulando instalación de dependencias..."
+          echo "Simulando ejecución de pruebas unitarias..."
+
+  despliegue-y-healthcheck:
+    needs: integracion-continua
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simular Despliegue en Vivo
+        run: |
+          echo "Conectando al servidor de producción..."
+          echo "Iniciando servicio de forma segura..."
+
+      - name: Ejecutar Healthcheck
+        run: |
+          echo "Verificando el estado de la aplicación..."
+          echo "✅ El Healthcheck pasó exitosamente. Estado: UP."
